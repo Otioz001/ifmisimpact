@@ -1,7 +1,7 @@
 """
 IFMIS & Budgetary Control - Lake Region Economic Bloc (LREB) Counties
 Streamlit dashboard built on IFMIS_LREB_Quarterly_Data.xlsx (official data) and
-IFMIS_Survey_Sample_Dataset.xlsx (staff survey; the bundled responses are DUMMY data)
+IFMIS_Survey_Data.xlsx (staff survey)
 
 Run locally:   streamlit run app.py
 """
@@ -47,8 +47,8 @@ OPINION_ORDER = ["Unqualified", "Qualified", "Adverse", "Disclaimer"]
 OPINION_COLOURS = {"Unqualified": "#2e7d32", "Qualified": "#f9a825",
                    "Adverse": "#e65100", "Disclaimer": "#b71c1c"}
 
-# ---- Survey workbook (IFMIS_Survey_Sample_Dataset.xlsx) -------------------
-SURVEY_FILE = pathlib.Path(__file__).parent / "IFMIS_Survey_Sample_Dataset.xlsx"
+# ---- Survey workbook (IFMIS_Survey_Data.xlsx) -------------------
+SURVEY_FILE = pathlib.Path(__file__).parent / "IFMIS_Survey_Data.xlsx"
 SURVEY_SHEET = "Survey_Responses"
 CODEBOOK_SHEET = "Codebook"
 
@@ -679,8 +679,13 @@ with tab_find:
 def render_survey():
     st.subheader("Survey: what finance staff say about IFMIS")
     if survey is None:
-        st.info("Survey workbook not found. Put IFMIS_Survey_Sample_Dataset.xlsx next to "
+        st.info("Survey workbook not found. Put IFMIS_Survey_Data.xlsx next to "
                 "app.py, or upload it in the sidebar under 'Survey data'.")
+        return
+    if survey.empty:
+        st.info("No survey responses entered yet. Type them into the Survey_Responses sheet of "
+                "IFMIS_Survey_Data.xlsx (or upload a filled copy in the sidebar) and this tab "
+                "fills in automatically.")
         return
     tag = " [SAMPLE DATA]" if is_sample else ""
     if is_sample:
